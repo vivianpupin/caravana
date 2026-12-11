@@ -48,12 +48,12 @@ a{color:var(--ouro)}
 
 <!-- ===================== LANDING: SÓ O PÔSTER ===================== -->
 <style>
-.stage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;position:relative;z-index:1;overflow:hidden}
+.stage{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:0;position:relative;z-index:1;overflow:hidden}
 .stage::before{content:"";position:absolute;inset:-60px;background:url(/cerimonia-poster.jpg) center/cover no-repeat;filter:blur(42px) brightness(.4);z-index:0}
 .poster{position:relative;z-index:1;display:block;width:100%;line-height:0}
 .poster img{display:block;width:100%;height:auto}
 /* tela larga (computador, tablet deitado): o pôster cabe inteiro na altura da tela, no meio; no celular em pé continua na largura toda */
-.poster{max-width:calc((100svh - 56px) * 1024 / 1535)}
+.poster{max-width:calc(100svh * 1024 / 1535)}
 @media (min-aspect-ratio: 3/4){.poster img{box-shadow:0 20px 60px rgba(0,0,0,.55)}}.hot{position:absolute;left:15%;width:70%;display:block;background:transparent;
   border-radius:8px;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .hot:active{background:rgba(240,173,94,.12)}
@@ -61,8 +61,9 @@ a{color:var(--ouro)}
 .hot.h16-01{top:57.5%;height:7%}
 .hot.h20-02{top:64.5%;height:7%}
 .hot.h06-03{top:71.5%;height:7.5%}
-.dica{position:relative;z-index:1;margin:14px 0 16px;padding:0 16px;display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;font-family:'Tenor Sans',serif;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--ouro);text-decoration:none}
-.dica b{font-weight:400;font-size:1.05rem;letter-spacing:0}
+.dica{position:absolute;left:10%;width:80%;top:83.4%;height:4.6%;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;
+  font-family:'Tenor Sans',serif;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(8.5px,2.3vw,13px);line-height:1;color:var(--ouro);opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+@media (min-aspect-ratio: 3/4){.dica{font-size:clamp(8.5px,1.45svh,13px)}}
 
 </style>
 <div class="stage" id="inicio">
@@ -72,8 +73,8 @@ a{color:var(--ouro)}
     <a class="hot h16-01" href="#d-16-01" aria-label="16/01 — ver informações"></a>
     <a class="hot h20-02" href="#d-20-02" aria-label="20/02 — ver informações"></a>
     <a class="hot h06-03" href="#d-06-03" aria-label="06/03 — ver informações"></a>
+    <p class="dica">Toque na data para escolher</p>
   </div>
-  <p class="dica"><b aria-hidden="true">☝</b> Toque na data para escolher</p>
 </div>
 
 <!-- ===================== PÁGINAS DE CADA DATA ===================== -->
