@@ -61,24 +61,19 @@ a{color:var(--ouro)}
 .hot.h16-01{top:57.5%;height:7%}
 .hot.h20-02{top:64.5%;height:7%}
 .hot.h06-03{top:71.5%;height:7.5%}
-/* as datas abertas brilham devagar, para mostrar que dá pra tocar */
-.hot.vivo{animation:brilhoData 2.6s ease-in-out infinite}
-.hot.h20-02{animation-delay:.35s}.hot.h06-03{animation-delay:.7s}
-@keyframes brilhoData{0%,100%{box-shadow:0 0 0 0 rgba(240,173,94,0);background:rgba(240,173,94,0)}50%{box-shadow:0 0 0 2px rgba(240,173,94,.85),0 0 26px rgba(240,173,94,.4);background:rgba(240,173,94,.1)}}
-.hot:hover{box-shadow:0 0 0 1.5px rgba(240,173,94,.8);background:rgba(240,173,94,.1)}
-.dica{position:relative;z-index:1;margin:14px 0 16px;display:flex;align-items:center;gap:9px;font-family:'Tenor Sans',serif;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;color:var(--ouro);text-decoration:none;animation:respiraDica 2.6s ease-in-out infinite}
+.dica{position:relative;z-index:1;margin:14px 0 16px;padding:0 16px;display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;font-family:'Tenor Sans',serif;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--ouro);text-decoration:none}
 .dica b{font-weight:400;font-size:1.05rem;letter-spacing:0}
-@keyframes respiraDica{0%,100%{opacity:.65}50%{opacity:1}}
+
 </style>
 <div class="stage" id="inicio">
   <div class="poster">
     <img src="/cerimonia-poster.jpg" alt="Cerimônia — 20/12 esgotado, 16/01, 20/02 e 06/03 — Granja Viana, São Paulo">
     <a class="hot h20-12" href="#esgotado" aria-label="20/12 — esgotado"></a>
-    <a class="hot vivo h16-01" href="#d-16-01" aria-label="16/01 — ver informações"></a>
-    <a class="hot vivo h20-02" href="#d-20-02" aria-label="20/02 — ver informações"></a>
-    <a class="hot vivo h06-03" href="#d-06-03" aria-label="06/03 — ver informações"></a>
+    <a class="hot h16-01" href="#d-16-01" aria-label="16/01 — ver informações"></a>
+    <a class="hot h20-02" href="#d-20-02" aria-label="20/02 — ver informações"></a>
+    <a class="hot h06-03" href="#d-06-03" aria-label="06/03 — ver informações"></a>
   </div>
-  <p class="dica"><b aria-hidden="true">☝</b> Toque numa data para se inscrever</p>
+  <p class="dica"><b aria-hidden="true">☝</b> Toque na data para escolher</p>
 </div>
 
 <!-- ===================== PÁGINAS DE CADA DATA ===================== -->
