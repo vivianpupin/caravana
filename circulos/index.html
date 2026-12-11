@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://circulos-cerimonia.netlify.app/previa-cerimonia.jpg">
 <link rel="icon" type="image/png" href="/icone.png">
 <link rel="apple-touch-icon" href="/icone.png">
+<link rel="preload" as="image" href="/cerimonia-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Tenor+Sans&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -50,7 +51,8 @@ a{color:var(--ouro)}
 <style>
 .stage{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:0;position:relative;z-index:1;overflow:hidden}
 .stage::before{content:"";position:absolute;inset:-60px;background:url(/cerimonia-poster.jpg) center/cover no-repeat;filter:blur(42px) brightness(.4);z-index:0}
-.poster{position:relative;z-index:1;display:block;width:100%;line-height:0}
+.poster{position:relative;z-index:1;display:block;width:100%;line-height:0;opacity:0;transition:opacity .35s ease}
+.poster.pronto{opacity:1}
 .poster img{display:block;width:100%;height:auto}
 /* tela larga (computador, tablet deitado): o pôster cabe inteiro na altura da tela, no meio; no celular em pé continua na largura toda */
 .poster{max-width:calc(100svh * 1024 / 1535)}
@@ -68,7 +70,7 @@ a{color:var(--ouro)}
 </style>
 <div class="stage" id="inicio">
   <div class="poster">
-    <img src="/cerimonia-poster.jpg" alt="Cerimônia — 20/12 esgotado, 16/01, 20/02 e 06/03 — Granja Viana, São Paulo">
+    <img src="/cerimonia-poster.jpg" fetchpriority="high" onload="this.parentNode.classList.add('pronto')" alt="Cerimônia — 20/12 esgotado, 16/01, 20/02 e 06/03 — Granja Viana, São Paulo">
     <a class="hot h20-12" href="#esgotado" aria-label="20/12 — esgotado"></a>
     <a class="hot h16-01" href="#d-16-01" aria-label="16/01 — ver informações"></a>
     <a class="hot h20-02" href="#d-20-02" aria-label="20/02 — ver informações"></a>
@@ -232,9 +234,9 @@ a{color:var(--ouro)}
  <div class="sheet">
   <a class="voltar" href="#inicio">← voltar</a>
   <img class="databanner" src="/data-06-03-7.png" alt="06/03">
-  <p class="kicker center">Bhakti Sunset · Mahashivaratri</p>
+  <p class="kicker center">Bhakti Sunset · Maha Shivaratri</p>
   <div class="sobre">
-    <p>O Círculo de 6 de março é um <strong>Bhakti Sunset especial de Mahashivaratri</strong> — a Grande Noite de Shiva.</p>
+    <p>O Círculo de 6 de março é um <strong>Bhakti Sunset especial de Maha Shivaratri</strong> — a Grande Noite de Shiva.</p>
     <p>Uma tarde de devoção e <strong>kirtan ao pôr do sol</strong>, com cantos e mantras em entrega ao sagrado. A tarde também recebe <strong>tarô, oráculo e massagem</strong>, uma <strong>feirinha de produtos mágicos</strong> e o encontro da nossa tribo — com algumas surpresinhas. A voz, os mantras e os rituais vividos em roda são o caminho — sem uso de medicinas enteógenas.</p>
     <p class="nota">Vagas limitadas.</p>
   </div>
@@ -277,6 +279,7 @@ a{color:var(--ouro)}
 </div>
 
 <script>
+(function(){ var pi=document.querySelector(".poster img"), mostra=function(){ pi.parentNode.classList.add("pronto"); }; if (pi.complete && pi.naturalWidth) mostra(); else { pi.addEventListener("error", mostra); setTimeout(mostra, 4000); } })();
 (function(){
   var ZAP="https://wa.me/5511980802456?text=";
   document.querySelectorAll('.page[data-date]').forEach(function(page){
