@@ -36,3 +36,8 @@
   from = "/embarque/*"
   to = "/embarque.html"
   status = 200
+# Círculos: página que só abre por link (não aparece no app nem no Google)
+[[headers]]
+  for = "/circulos/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
