@@ -1,0 +1,12 @@
+# Site dos Círculos (circulos.caravanadoceu.com)
+# No Netlify, este site usa a pasta "circulos" como "Base directory", sem comando de build.
+[build]
+  publish = "."
+  # Cada publicação gasta créditos do Netlify: só publica quando a mensagem do commit tiver [publicar-circulos].
+  # O [publicar] e o [publicar-turma2] não publicam este site.
+  ignore = "git log -1 --pretty=%B | grep -qF '[publicar-circulos]' && exit 1 || exit 0"
+# página só por link: não aparece no Google
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
