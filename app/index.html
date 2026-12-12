@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/img/icone-180.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__VERSAO = "21/11 · 11:48";</script>
+<script>window.__VERSAO = "12/12 · 17:44";</script>
 <script src="config.js"></script>
 <script src="shim.js"></script>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -2332,6 +2332,17 @@ video.mgrande{max-height:70vh;background:#000}
 .pombolista img{grid-row:span 2;width:28px;height:28px;border-radius:50%;object-fit:cover}.pnome{font-weight:600;font-size:13.5px}.pest{font-size:12px;color:#8A7B63}
 .pombolista li.pe3 .pest{color:#3F6A3A}.pombolista li.pe0 .pest{color:#9A8B73}
 .avalmsg{margin:6px 0;padding:8px 10px;border-radius:10px;background:#F3E6CC}.avalmsg small{color:#8A3F32;font-weight:600}
+
+/* jornada encerrada (viajantes): só Registros e Passaporte na barra */
+html.encerrado #tabs button:not([data-tab="fotos"]):not([data-tab="passaporte"]){display:none!important}
+html.encerrado #tabs{justify-content:center}
+.despedida{display:flex;flex-direction:column;gap:22px}
+.desp-card{text-align:center;padding:30px 22px 26px;border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line)}
+.desp-card .desp-orn{width:64px;height:auto;margin:0 auto 10px;display:block;opacity:.9}
+.desp-card h1{margin:.2em 0 .6em;font-size:clamp(26px,7vw,34px);line-height:1.15}
+.desp-card p{margin:0 0 .9em;line-height:1.65}
+.desp-card .desp-ate{font-family:var(--serif, inherit);font-size:1.15em;font-style:italic;margin-top:1.2em}
+.desp-card .desp-ass{font-size:.92em;opacity:.75;margin-bottom:1.4em}
 </style>
 
 <div class="app">
@@ -2715,11 +2726,32 @@ function botaoNovas(log) {
     log.append(bt); }
   bt.textContent = txt; bt.setAttribute("aria-label", novas.length + (novas.length > 1 ? " mensagens novas" : " mensagem nova") + ". Toque para ver");
 }
+// ---------- jornada encerrada: os viajantes veem só a despedida, os Registros e o Passaporte; as líderes continuam com o app inteiro ----------
+const JORNADA_ENCERRADA = true;
+const encerrado = () => JORNADA_ENCERRADA && !!S.me && !S.isOwner && !(S.uid && ehLider(S.uid));
+function vDespedida() {
+  return h("section", { class: "view despedida" },
+    h("div", { class: "desp-card" },
+      h("img", { class: "desp-orn", src: "img/logo.png", alt: "" }),
+      h("p", { class: "eyebrow", text: "Travessia Índia Sagrada · 2026" }),
+      h("h1", { text: "Mais uma jornada chegou ao fim" }),
+      h("p", { text: "Obrigada por caminhar com a gente. A Índia segue viva em cada carimbo do seu passaporte e em cada registro que você guardou pelo caminho." }),
+      h("p", { text: "Daqui em diante, o aplicativo fica como lembrança: o seu passaporte e os seus registros continuam aqui, para ver e baixar sempre que quiser." }),
+      h("p", { class: "desp-ate", text: "Nos encontramos na próxima jornada." }),
+      h("p", { class: "desp-ass", text: "Com carinho, Caravana do Céu" }),
+      h("button", { class: "btn gold", type: "button", onclick: () => go("passaporte") }, "Ver meu passaporte")),
+    vDiarioViajante());
+}
 function render() {
   if (S.arrastando && S.tab === "mapa") { S.pendente = true; return; }
   // galeria do celular aberta (escolhendo foto): não redesenha agora, senão a foto escolhida se perde; redesenha quando ela fecha
   if (S.arquivoAberto && Date.now() - S.arquivoAberto < 120000) { S.renderEspera = true; return; }
-  marcaChat(); marcaPombos(); convidaAvisos(); registraApp(); checaHabilidades(); localizacaoAoAbrir(); reabrePasseio();
+  const fim = encerrado();
+  if (fim) { registraApp(); if (S.tab !== "passaporte" && S.tab !== "fotos") S.tab = "fotos"; S.fotoAba = "estudio"; S.camSel = null; }
+  else { marcaChat(); marcaPombos(); convidaAvisos(); registraApp(); checaHabilidades(); localizacaoAoAbrir(); reabrePasseio(); }
+  document.documentElement.classList.toggle("encerrado", fim);
+  { const bt = document.querySelector('#tabs button[data-tab="fotos"]'), tx = bt && [...bt.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
+    if (tx) { if (!bt.dataset.rot) bt.dataset.rot = tx.textContent; tx.textContent = fim ? "Registros" : bt.dataset.rot; } }
   // escrevendo no chat e chegou mensagem: troca só a lista de mensagens; a caixa de texto fica como está (o cursor e o teclado não pulam)
   if (S.tab === "conversa" && document.activeElement && document.activeElement.id === "chat-input" && S._abaDesenhada && S._abaDesenhada.startsWith("conversa|")) {
     const velho = $("#chatlog"), novo = vConversa().querySelector("#chatlog");
@@ -2745,14 +2777,14 @@ function render() {
   // (sem erro e não vazia; sem sinal ela vinha vazia e o app pedia de novo) e este celular nunca viu o passaporte dela
   let jaTeve = false; try { if (S.uid && eu()) localStorage.setItem("cdi-passaporte-" + S.uid, "1"); jaTeve = !!S.uid && localStorage.getItem("cdi-passaporte-" + S.uid) === "1"; } catch (e) {}
   const precisaCadastro = S.db && S.uid && S.vReady && S.viajantesOk && S.viajantes.length > 0 && !eu() && !S.pularCadastro && !jaTeve;
-  main.replaceChildren(precisaCadastro ? vCadastro() :
+  main.replaceChildren(fim ? (S.tab === "passaporte" ? vPassaporte() : vDespedida()) : precisaCadastro ? vCadastro() :
     S.tab === "passaporte" ? vPassaporte() : S.tab === "ensinamentos" ? vSaberes() : S.tab === "mapa" ? vMapa() : S.tab === "explorador" ? vExplorador() : S.tab === "fotos" ? vFotos() : S.tab === "conversa" ? vConversa() : S.tab === "pedra" ? vPedra() : S.tab === "pombo" ? vPombo() : S.tab === "rotas" && podeRotas() ? vRotas() : S.tab === "cambio" ? vCambio() : S.tab === "tradutor" ? vTradutor() : vTravessia());
   // aviso novo da líder (15 min): aparece no topo de qualquer aba
   // último dia: o passaporte completo avisa que o vídeo está pronto (no Roteiro e no Passaporte)
   if (!precisaCadastro && (S.tab === "travessia" || S.tab === "passaporte")) { const c = avisoVideo(), v = main.firstElementChild; if (c && v) v.prepend(c); }
-  if (!precisaCadastro && (S.tab === "travessia" || S.tab === "passaporte" || (S.tab !== "conversa" && !jaAvaliou()))) { const c = cartaoAvaliacao(), v = main.firstElementChild; if (c && v) v.prepend(c); }
-  if (!precisaCadastro) checaAvaliacao();
-  if (!precisaCadastro && S.tab !== "travessia" && S.tab !== "conversa" && avisoEmDestaque(avisoAtual())) { const f = avisoFixado(), v = main.firstElementChild; if (f && v) v.prepend(f); }
+  if (!fim && !precisaCadastro && (S.tab === "travessia" || S.tab === "passaporte" || (S.tab !== "conversa" && !jaAvaliou()))) { const c = cartaoAvaliacao(), v = main.firstElementChild; if (c && v) v.prepend(c); }
+  if (!fim && !precisaCadastro) checaAvaliacao();
+  if (!fim && !precisaCadastro && S.tab !== "travessia" && S.tab !== "conversa" && avisoEmDestaque(avisoAtual())) { const f = avisoFixado(), v = main.firstElementChild; if (f && v) v.prepend(f); }
   if (abertos && abertos.size) chavesDet(main).forEach(([d, k]) => { if (abertos.has(k) && d.open !== abertos.get(k)) d.open = abertos.get(k); });
   if (lados && lados.length) { const novos = rolaveis(main), usados = new Set(); for (const [cls, x] of lados) { const e = novos.find(n => n.className === cls && !usados.has(n)); if (e) { usados.add(e); if (x) e.scrollLeft = x; } } }
   S._abaDesenhada = vista;
@@ -11006,6 +11038,7 @@ function marcaPombos() {
 }
 // chegou cartinha nova: o pombo pousa na tela (uma vez por cartinha)
 function checaPombos() {
+  if (encerrado()) return;
   if (!eu() || document.querySelector(".sheet,.abertura")) return;
   const vistos = pombosVistos(), nova = naoLidos().sort((a, b) => a.ts - b.ts).find(p => !vistos[p.id]); if (!nova) return;
   vistos[nova.id] = 1; try { localStorage.setItem("cdi-pombos-vistos", JSON.stringify(vistos)); } catch (e) {}
@@ -11474,6 +11507,7 @@ function abrirLeitoresCarta(c) {
   const sheet = h("div", { class: "sheet", onclick: e => { if (e.target === sheet) closeSheets(); } }, box); document.body.append(sheet);
 }
 function checaCorreio() {
+  if (encerrado()) return;
   sincronizaLeituras();
   if (S.isOwner || !eu() || document.querySelector(".sheet,.abertura,#boasvindas,#portao")) return;
   const nova = cartasAbertas().find(c => !cartasVistas()[c.id]); if (!nova) return;
