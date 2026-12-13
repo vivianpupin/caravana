@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/img/icone-180.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__VERSAO = "12/12 · 17:44";</script>
+<script>window.__VERSAO = "13/12 · 11:39";</script>
 <script src="config.js"></script>
 <script src="shim.js"></script>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -2333,8 +2333,8 @@ video.mgrande{max-height:70vh;background:#000}
 .pombolista li.pe3 .pest{color:#3F6A3A}.pombolista li.pe0 .pest{color:#9A8B73}
 .avalmsg{margin:6px 0;padding:8px 10px;border-radius:10px;background:#F3E6CC}.avalmsg small{color:#8A3F32;font-weight:600}
 
-/* jornada encerrada (viajantes): só Registros e Passaporte na barra */
-html.encerrado #tabs button:not([data-tab="fotos"]):not([data-tab="passaporte"]){display:none!important}
+/* jornada encerrada (viajantes): só Registros, Passaporte e Chat na barra */
+html.encerrado #tabs button:not([data-tab="fotos"]):not([data-tab="passaporte"]):not([data-tab="conversa"]){display:none!important}
 html.encerrado #tabs{justify-content:center}
 .despedida{display:flex;flex-direction:column;gap:22px}
 .desp-card{text-align:center;padding:30px 22px 26px;border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line)}
@@ -2747,7 +2747,7 @@ function render() {
   // galeria do celular aberta (escolhendo foto): não redesenha agora, senão a foto escolhida se perde; redesenha quando ela fecha
   if (S.arquivoAberto && Date.now() - S.arquivoAberto < 120000) { S.renderEspera = true; return; }
   const fim = encerrado();
-  if (fim) { registraApp(); if (S.tab !== "passaporte" && S.tab !== "fotos") S.tab = "fotos"; S.fotoAba = "estudio"; S.camSel = null; }
+  if (fim) { marcaChat(); registraApp(); if (S.tab !== "passaporte" && S.tab !== "fotos" && S.tab !== "conversa") S.tab = "fotos"; S.fotoAba = "estudio"; S.camSel = null; }
   else { marcaChat(); marcaPombos(); convidaAvisos(); registraApp(); checaHabilidades(); localizacaoAoAbrir(); reabrePasseio(); }
   document.documentElement.classList.toggle("encerrado", fim);
   { const bt = document.querySelector('#tabs button[data-tab="fotos"]'), tx = bt && [...bt.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
@@ -2777,7 +2777,7 @@ function render() {
   // (sem erro e não vazia; sem sinal ela vinha vazia e o app pedia de novo) e este celular nunca viu o passaporte dela
   let jaTeve = false; try { if (S.uid && eu()) localStorage.setItem("cdi-passaporte-" + S.uid, "1"); jaTeve = !!S.uid && localStorage.getItem("cdi-passaporte-" + S.uid) === "1"; } catch (e) {}
   const precisaCadastro = S.db && S.uid && S.vReady && S.viajantesOk && S.viajantes.length > 0 && !eu() && !S.pularCadastro && !jaTeve;
-  main.replaceChildren(fim ? (S.tab === "passaporte" ? vPassaporte() : vDespedida()) : precisaCadastro ? vCadastro() :
+  main.replaceChildren(fim ? (S.tab === "passaporte" ? vPassaporte() : S.tab === "conversa" ? vConversa() : vDespedida()) : precisaCadastro ? vCadastro() :
     S.tab === "passaporte" ? vPassaporte() : S.tab === "ensinamentos" ? vSaberes() : S.tab === "mapa" ? vMapa() : S.tab === "explorador" ? vExplorador() : S.tab === "fotos" ? vFotos() : S.tab === "conversa" ? vConversa() : S.tab === "pedra" ? vPedra() : S.tab === "pombo" ? vPombo() : S.tab === "rotas" && podeRotas() ? vRotas() : S.tab === "cambio" ? vCambio() : S.tab === "tradutor" ? vTradutor() : vTravessia());
   // aviso novo da líder (15 min): aparece no topo de qualquer aba
   // último dia: o passaporte completo avisa que o vídeo está pronto (no Roteiro e no Passaporte)
