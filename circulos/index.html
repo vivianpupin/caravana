@@ -328,5 +328,25 @@ a{color:var(--ouro)}
 })();
 </script>
 
+<script>
+// contagem: só números (abrir o link, tocar numa data, Quero participar, copiar o Pix, ir ao WhatsApp); nada pessoal
+(function(){
+  var API="/api/contar", vid;
+  try{ vid=localStorage.getItem("circ-vid"); if(!vid){ vid=Math.random().toString(36).slice(2,12)+Date.now().toString(36); localStorage.setItem("circ-vid",vid); } }catch(e){ vid=""; }
+  function conta(e){ try{ fetch(API,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({e:e,v:vid})}).catch(function(){}); }catch(x){} }
+  window.__conta=conta;
+  try{ if(!sessionStorage.getItem("circ-abriu")){ sessionStorage.setItem("circ-abriu","1"); conta("abriu"); } }catch(e){ conta("abriu"); }
+  var vistos={};
+  function hash(){ var h=location.hash.replace("#",""); if(!h||vistos[h]) return; if(/^d-\d\d-\d\d$/.test(h)){ vistos[h]=1; conta("data-"+h.slice(2)); } else if(h==="esgotado"){ vistos[h]=1; conta("esgotado"); } }
+  window.addEventListener("hashchange",hash); hash();
+  document.addEventListener("click",function(ev){
+    var t=ev.target.closest&&ev.target.closest(".participar,.copiar,.enviar"); if(!t) return;
+    var pg=t.closest(".page[data-date]"); if(!pg) return; var d=pg.id.replace("d-","");
+    if(t.classList.contains("participar")) conta("participar-"+d);
+    else if(t.classList.contains("copiar")) conta("pix-"+d);
+    else if(t.classList.contains("enviar")){ var fm=t.closest(".form"); if(fm.querySelector(".f-nome").value.trim() && fm.querySelector(".f-zap").value.trim()) conta("zap-"+d); }
+  },true);
+})();
+</script>
 </body>
 </html>

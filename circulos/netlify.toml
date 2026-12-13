@@ -10,3 +10,7 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+# Contador de visitas: as funções guardam só números por dia (Netlify Blobs); o painel com senha fica em /painel
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
